@@ -1675,6 +1675,7 @@
         };
       }
       function detail(id) {
+        if (!id.startsWith("p-")) id = "p-" + id;
         const L = pubP(),
           i = L.findIndex((x) => x.id === id),
           p = D.projects.find((x) => x.id === id && (x.published || own));
