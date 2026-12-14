@@ -22,22 +22,25 @@ let html = fs.readFileSync(SRC, "utf8");
 const before = html.length;
 
 // 1) Drop the hardcoded admin username/salt/hash.
-html = html.replace(/const ADM=\{[^}]*\};/, "const ADM=null;");
+html = html.replace(/const ADM\s*=\s*\{[^}]*\}\s*;/, "const ADM = null;");
 
 // 2) Never route #admin / #dashboard to the dashboard.
-html = html.replace(/\(h==='admin'\|\|h==='dashboard'\)\?'d':/, "");
+html = html.replace(
+  /h\s*===\s*["']admin["']\s*\|\|\s*h\s*===\s*["']dashboard["']\s*\?\s*["']d["']\s*:\s*/,
+  "",
+);
 
 // 3) Hide the "Admin" link in the site navbar.
-html = html.replace(/\$\{own\?'<a class="btn s p" href="#admin">Admin<\/a>':''\}/, "");
+html = html.replace(/\$\{[^{}]*href="#admin"[^{}]*\}/, "");
 
 // ---- safety checks -------------------------------------------------------
 const problems = [];
-if (/salt:'[A-Za-z0-9+/=]{10,}'/.test(html)) problems.push("salt left in output");
-if (/hash:'[A-Za-z0-9+/=]{20,}'/.test(html)) problems.push("hash left in output");
-if (/const ADM=\{/.test(html)) problems.push("ADM credentials left in output");
+if (/salt:\s*["'][A-Za-z0-9+/=]{10,}["']/.test(html)) problems.push("salt left in output");
+if (/hash:\s*["'][A-Za-z0-9+/=]{20,}["']/.test(html)) problems.push("hash left in output");
+if (/const ADM\s*=\s*\{/.test(html)) problems.push("ADM credentials left in output");
 if (html.includes('href="#admin"')) problems.push("#admin link left in output");
 if (!html.includes("<title>")) problems.push("output looks broken (no <title>)");
-if (!html.includes("const pubP=")) problems.push("output looks broken (script missing)");
+if (!/const pubP\s*=/.test(html)) problems.push("output looks broken (script missing)");
 
 if (problems.length) {
   console.error("BUILD FAILED:\n - " + problems.join("\n - "));
