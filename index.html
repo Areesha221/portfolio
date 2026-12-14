@@ -889,23 +889,23 @@
           "name": "Areesha Shahid",
           "title": "Full-Stack Web Developer",
           "intro": "I build modern, responsive and user-friendly web applications, from the interface to the database.",
-          "about": "I am a Computer Science student and Full-Stack Web Developer passionate about building modern, responsive and user-friendly web applications. I enjoy working on both frontend and backend development, creating functional digital experiences and solving real-world problems through technology.",
+          "about": "I am a BS Computer Science student (7th semester, CGPA 3.68/4.00) and Full-Stack Web Developer. As a Full Stack Intern at Corvit Systems (5–6 months), I have built live client websites — CORVIT Faisalabad and Teqtronics, each with 25+ course pages. I build complete products end to end, from React/Next.js interfaces to Node.js, Express and MongoDB backends, including Veil & Vogue, AttendEase and ShopEase.",
           "approach": "",
           "email": "chaudharyareesha400@gmail.com",
           "phone": "+92 329 1036933",
           "location": "Faisalabad, Pakistan",
           "github": "https://github.com/Areesha221",
-          "linkedin": "https://www.linkedin.com/in/areesha-shahid-13a743377/",
+          "linkedin": "https://www.linkedin.com/in/areesha-shahid/",
           "image": "",
           "resume": "",
-          "now": "Currently learning TypeScript as continuous learning, building AttendEase, and finishing my Full Stack Web Development course at Corvit Systems."
+          "now": "Full Stack Intern at Corvit Systems, building live client websites, and open to junior full-stack developer roles."
         },
         "settings": {
           "siteTitle": "Areesha Shahid — Full-Stack Web Developer",
           "seo": "Portfolio of Areesha Shahid, Full-Stack Web Developer.",
           "footer": "Designed & built by Areesha Shahid",
           "theme": "system",
-          "status": "hidden"
+          "status": "open"
         },
         "skills": [
           { "id": "k0", "cat": "Frontend", "name": "HTML5", "level": 0 },
@@ -920,8 +920,6 @@
           { "id": "k9", "cat": "Backend", "name": "REST APIs", "level": 0 },
           { "id": "k10", "cat": "Database", "name": "MySQL", "level": 0 },
           { "id": "k11", "cat": "Database", "name": "MongoDB", "level": 0 },
-          { "id": "k12", "cat": "Languages", "name": "JavaScript", "level": 0 },
-          { "id": "k13", "cat": "Languages", "name": "PHP", "level": 0 },
           { "id": "k14", "cat": "Languages", "name": "Python", "level": 0 },
           { "id": "k15", "cat": "Tools", "name": "Git & GitHub", "level": 0 },
           { "id": "k16", "cat": "Tools", "name": "AI API Integration", "level": 0 },
@@ -948,7 +946,7 @@
             "tech": "React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Socket.IO, JWT",
             "cover": "",
             "shots": "",
-            "live": "https://veil-and-vogue.vercel.app",
+            "live": "https://veil-vogue-rho.vercel.app",
             "repo": "https://github.com/Areesha221/veil-vogue",
             "featured": true,
             "published": true
@@ -1114,18 +1112,43 @@
             "published": true
           }
         ],
-        "exp": [],
+        "exp": [
+          {
+            "id": "e-corvit",
+            "role": "Full Stack Intern",
+            "org": "Corvit Systems",
+            "start": "Jul 2026",
+            "end": "Present (5–6 months)",
+            "desc": "Built live client websites CORVIT Faisalabad and Teqtronics with React + Vite — 25+ course landing pages each, enrolment forms, structured data and on-page fixes."
+          },
+          {
+            "id": "e-codealpha",
+            "role": "Full Stack Development Virtual Intern",
+            "org": "CodeAlpha",
+            "start": "Jul 2026",
+            "end": "Jul 2026",
+            "desc": "Built a collaborative project management tool and a social app with React, Node.js, Express, MongoDB and Socket.IO. Completed with certificate and Letter of Recommendation."
+          }
+        ],
         "edu": [
           {
             "id": "d1",
-            "degree": "BS Computer Science",
-            "org": "Superior University",
-            "start": "",
-            "end": "",
-            "desc": ""
+            "degree": "BS Computer Science (7th semester)",
+            "org": "Superior University, Faisalabad",
+            "start": "Oct 2023",
+            "end": "2027",
+            "desc": "CGPA 3.68/4.00"
           }
         ],
-        "certs": [],
+        "certs": [
+          {
+            "id": "c-codealpha",
+            "title": "Full Stack Development Virtual Internship",
+            "org": "CodeAlpha",
+            "date": "Jul 2026",
+            "image": ""
+          }
+        ],
         "tests": [],
         "v": 4,
         "learning": ["TypeScript", "Next.js", "RAG & embeddings"]
@@ -1323,7 +1346,7 @@
         setTimeout(rv, 60);
       }
       const pubP = () => D.projects.filter((p) => p.published);
-      const ADM = null;
+      const ADM = null; /* admin disabled in public build */
       let att = 0;
       const ses = () => {
         try {
@@ -1357,7 +1380,7 @@
       function chpw() {
         const m = document.createElement("div");
         m.className = "mo";
-        const a = D.admin || ADM;
+        const a = D.admin || { user: "", salt: "", hash: "" };
         m.innerHTML = `<form class="box fm"><h3 style="font-size:30px">Change login</h3><label>Current password</label><input id="p0" type="password" required autocomplete="current-password"><label>Username</label><input id="pu" value="${esc(a.user)}" required autocomplete="username"><label>New password (min 8, leave blank to keep current)</label><input id="p1" type="password" minlength="8" autocomplete="new-password"><label>Confirm new password</label><input id="p2" type="password" autocomplete="new-password"><div class="row"><button class="btn p">Update</button><button type="button" class="btn" id="cx2">Cancel</button></div></form>`;
         document.body.appendChild(m);
         $("#cx2").onclick = () => m.remove();
@@ -1402,8 +1425,8 @@
           att++;
           try {
             if (
-              $("#le").value.trim().toLowerCase() === (D.admin || ADM).user &&
-              (await hh($("#lp").value, (D.admin || ADM).salt)) === (D.admin || ADM).hash
+              $("#le").value.trim().toLowerCase() === (D.admin || {}).user &&
+              (await hh($("#lp").value, (D.admin || {}).salt)) === (D.admin || {}).hash
             ) {
               try {
                 sessionStorage.setItem("ses", "1");
@@ -1428,7 +1451,7 @@
       function nav() {
         const P = D.profile,
           f = P.name.split(" ");
-        return `<div id="pr"></div><nav><div class="w"><a href="#top" class="logo">${esc(f[0])}<b>.</b></a><div class="lk" id="lk"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${D.exp.length ? '<a href="#experience">Experience</a>' : ""}<a href="#contact">Contact</a>${U(P.resume) ? `<a class="btn s" target="_blank" rel="noopener" href="${U(P.resume)}">Resume ↓</a>` : ""}<button class="btn s" id="kb" title="Quick search (Ctrl/⌘ + K)">⌘K</button><button class="btn s" id="th" aria-label="Toggle theme">◐</button></div><button class="btn s bg" id="bg" aria-label="Menu">☰</button></div></nav>`;
+        return `<div id="pr"></div><nav><div class="w"><a href="#top" class="logo">${esc(f[0])}<b>.</b></a><div class="lk" id="lk"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>${D.exp.length ? '<a href="#experience">Experience</a>' : ""}<a href="#contact">Contact</a>${U(P.resume) ? `<a class="btn s" target="_blank" rel="noopener" href="${U(P.resume)}">Resume ↓</a>` : ""}${own ? '<a class="btn s p" href="#admin">Admin</a>' : ""}<button class="btn s" id="kb" title="Quick search (Ctrl/⌘ + K)">⌘K</button><button class="btn s" id="th" aria-label="Toggle theme">◐</button></div><button class="btn s bg" id="bg" aria-label="Menu">☰</button></div></nav>`;
       }
       function bind() {
         const b = $("#bg"),
@@ -1675,7 +1698,6 @@
         };
       }
       function detail(id) {
-        if (!id.startsWith("p-")) id = "p-" + id;
         const L = pubP(),
           i = L.findIndex((x) => x.id === id),
           p = D.projects.find((x) => x.id === id && (x.published || own));
